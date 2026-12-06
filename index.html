@@ -1,4 +1,33 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Portrait</title>
+
+<style>
+* { margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #263f4c;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+
+<body>
+<canvas id="river"></canvas>
+
+<script>
 const canvas = document.getElementById("river");
 const ctx = canvas.getContext("2d");
 
@@ -10,8 +39,8 @@ const chars = Array.from(source);
 
 function resize() {
   const dpr = window.devicePixelRatio || 1;
-  w = window.innerWidth;
-  h = window.innerHeight;
+  w = innerWidth;
+  h = innerHeight;
   canvas.width = w * dpr;
   canvas.height = h * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -29,8 +58,7 @@ function createParticle(randomY = true) {
     drift: Math.random() * 0.5 - 0.25,
     size: 14 + Math.random() * 24,
     opacity: 0.3 + Math.random() * 0.6,
-    phase: Math.random() * Math.PI * 2,
-    angle: Math.random() * 0.3 - 0.15
+    phase: Math.random() * Math.PI * 2
   };
 }
 
@@ -57,7 +85,7 @@ function animate() {
 
     ctx.save();
     ctx.translate(p.x, p.y);
-    ctx.rotate(p.angle + Math.sin(time + p.phase) * 0.04);
+    ctx.rotate(Math.sin(time + p.phase) * 0.04);
     ctx.font = `${p.size}px serif`;
     ctx.fillStyle = `rgba(255,255,255,${p.opacity})`;
     ctx.fillText(p.char, 0, 0);
@@ -68,3 +96,6 @@ function animate() {
 }
 
 animate();
+</script>
+</body>
+</html>
